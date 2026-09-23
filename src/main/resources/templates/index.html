@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidatos - Eleições 2026 - MG</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>Candidatos - Eleições 2026 - MG</h1>
+    </header>
+
+    <main>
+        <form method="get" th:action="@{/}" class="filtros">
+            <input type="text" name="texto" placeholder="Buscar por nome ou número"
+                   th:value="${textoSelecionado}">
+
+            <select name="cargo">
+                <option value="">Todos os cargos</option>
+                <option th:each="c : ${cargos}"
+                        th:value="${c}"
+                        th:text="${c}"
+                        th:selected="${c == cargoSelecionado}">
+                </option>
+            </select>
+
+            <select name="partido">
+                <option value="">Todos os partidos</option>
+                <option th:each="p : ${partidos}"
+                        th:value="${p}"
+                        th:text="${p}"
+                        th:selected="${p == partidoSelecionado}">
+                </option>
+            </select>
+
+            <button type="submit">Filtrar</button>
+            <a th:href="@{/}" class="limpar">Limpar</a>
+        </form>
+
+        <p th:if="${total == 0}">Nenhum candidato encontrado.</p>
+        <p th:if="${total > 0}" th:text="${total} + ' candidato(s) encontrado(s)'"></p>
+
+        <div class="grade-candidatos">
+            <div class="card" th:each="cand : ${candidatos}">
+                <img th:src="@{'/images/candidatos/' + ${cand.}}"
+                     th:alt="${cand.nomeUrna}"
+                     class="foto-candidato"
+                     onerror="this.outerHTML='<div class=\'sem-foto\'>Sem foto</div>'">
+
+                <div class="card-info">
+                    <strong th:text="${cand.nomeUrna}"></strong>
+                    <span th:text="'Nº ' + ${cand.nrCandidato}"></span>
+                    <span th:text="${cand.cargo}"></span>
+                    <span th:text="${cand.siglaPartido}"></span>
+                    <span th:if="${cand.idade >= 0}" th:text="${cand.idade} + ' anos'"></span>
+                    <span th:if="${cand.ocupacao != null and !#strings.isEmpty(cand.ocupacao)}"
+                          th:text="${cand.ocupacao}"></span>
+                    <span th:if="${cand.grauInstrucao != null and !#strings.isEmpty(cand.grauInstrucao)}"
+                          th:text="${cand.grauInstrucao}"></span>
+                    <span th:if="${cand.situacaoCandidatura != null and !#strings.isEmpty(cand.situacaoCandidatura)}"
+                          th:text="${cand.situacaoCandidatura}"></span>
+                    <span th:text="${cand.nomeCandidato}" class="nome-civil"></span>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
