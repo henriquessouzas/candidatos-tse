@@ -43,7 +43,7 @@
 
         <div class="grade-candidatos">
             <div class="card" th:each="cand : ${candidatos}">
-                <img th:src="@{'/images/candidatos/' + ${cand.}}"
+                <img th:src="@{'/images/candidatos/' + ${cand.nrCandidato} + '.jpg'}"
                      th:alt="${cand.nomeUrna}"
                      class="foto-candidato"
                      onerror="this.outerHTML='<div class=\'sem-foto\'>Sem foto</div>'">
