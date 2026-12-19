@@ -6,6 +6,8 @@
 
 Consulta dos candidatos de Minas Gerais nas eleições de 2026, feita com os dados abertos do TSE. Prova da disciplina de DIAW, na PUC Minas.
 
+![Lista de candidatos com filtros](docs/telas/candidatos.png)
+
 ## Funcionalidades
 
 - Busca por nome, nome de urna ou número
